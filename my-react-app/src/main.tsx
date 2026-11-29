@@ -6,7 +6,6 @@ import { BrowserRouter, Link, Route, Routes, useNavigate } from 'react-router';
 import App from './App.tsx'
 import About from './About.tsx'
 import ProtectedUser from './ProtectedUser.tsx'
-//import './index.css'
 
 const oidcConfig: AuthProviderProps = {
     authority: "http://localhost:8081/realms/myrealm", // Keycloak realm
