@@ -1,9 +1,25 @@
 import { useAuth } from "react-oidc-context";
+import { useState } from "react";
+
+const API_URL = "http://localhost:8082";
 
 function App() {
   const auth = useAuth();
+  const [result, setResult] = useState<string>("");
 
-  // Steps 4-6 are running (code exchange), or the app is checking for saved tokens
+  const callPublic = async () => {
+    const res = await fetch(`${API_URL}/public`);
+    setResult(`${res.status}: ${await res.text()}`);
+  };
+
+  const callMe = async () => {
+    const token = auth.user?.access_token;
+    const res = await fetch(`${API_URL}/api/me`, {
+        headers: { Authorization: `Bearer ${token}` },
+    });
+    setResult(`${res.status}: ${await res.text()}`);
+  };
+
   if (auth.isLoading) {
     return <p>Loading...</p>;
   }
@@ -40,6 +56,9 @@ function App() {
           <h1>Welcome, {auth.user?.profile.name ?? auth.user?.profile.preferred_username}</h1>
           <p>Email: {auth.user?.profile.email}</p>
           <button onClick={() => auth.signoutRedirect()}>Logout</button>
+          <button onClick={callMe}>Call /api/me (needs token)</button>
+          <pre>{result}</pre>
+
         </div>
     );
   }
@@ -48,6 +67,8 @@ function App() {
   return (
       <div>
         <h1>My App</h1>
+          <button onClick={callPublic}>Call /public (no token)</button>
+          <pre>{result}</pre>
         <button onClick={() => auth.signinRedirect()}>Login</button>
       </div>
   );

@@ -19,11 +19,15 @@ public class MyController {
 
     @GetMapping("/api/me")
     public Map<String, Object> me(@AuthenticationPrincipal Jwt jwt) {
-        return Map.of(
-                "sub", jwt.getSubject(),
-                "username", jwt.getClaimAsString("preferred_username"),
-                "email", jwt.getClaimAsString("email")
-        );
+        if (null != jwt) {
+            return Map.of(
+                    "sub", jwt.getSubject(),
+                    "username", jwt.getClaimAsString("preferred_username"),
+                    "email", jwt.getClaimAsString("email")
+            );
+        } else {
+            return Map.of("jwt error", "Jwt null");
+        }
     }
 
     @GetMapping("/public")
