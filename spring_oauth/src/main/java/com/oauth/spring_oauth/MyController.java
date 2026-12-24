@@ -1,10 +1,8 @@
 package com.oauth.spring_oauth;
 
 import java.util.Map;
-import java.util.logging.Logger;
 
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -30,7 +28,7 @@ public class MyController {
         }
     }
 
-    @GetMapping("/public")
+    @GetMapping("/public/test")
     public Map<String, String> publicEndpoint() {
         log.info("In public api");
         return Map.of("message", "Anyone can see this, no login needed");

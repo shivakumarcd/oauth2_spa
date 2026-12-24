@@ -8,7 +8,7 @@ function App() {
   const [result, setResult] = useState<string>("");
 
   const callPublic = async () => {
-    const res = await fetch(`${API_URL}/public`);
+    const res = await fetch(`${API_URL}/public/test`);
     setResult(`${res.status}: ${await res.text()}`);
   };
 
@@ -29,7 +29,7 @@ function App() {
     return <p>Error: {auth.error.message}</p>;
   }
 
-    if (import.meta.env.DEV && auth.user) {
+  if (import.meta.env.DEV && auth.user) {
         const decodeJwt = (token?: string): unknown => {
             if (!token) return "Token was not issued";
 

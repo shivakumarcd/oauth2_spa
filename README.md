@@ -7,4 +7,10 @@
 ## To start the setup
 * Start Keycloak container
 * npm run dev: to start react service
-* ./gradlew bootRun: to start spring project
+
+###Start one of spring or Py resource serevet
+* cd java-spring project
+* ./gradlew bootRun: to start spring project 
+### OR
+* cd py project
+* .venv/bin/uvicorn main:app --reload --port 8082  (change source if different)
