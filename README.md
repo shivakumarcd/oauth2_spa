@@ -1,4 +1,4 @@
-## React + Keycloak + Spring backend
+## React + Keycloak + Spring/Python(fastapi) backend
 
 * Simple Oauth+OIDC setup using React front end and keycloak as IdP. 
 
@@ -8,9 +8,10 @@
 * Start Keycloak container
 * npm run dev: to start react service
 
-###Start one of spring or Py resource serevet
+### Start one of spring or Py resource serever
 * cd java-spring project
 * ./gradlew bootRun: to start spring project 
 ### OR
 * cd py project
-* .venv/bin/uvicorn main:app --reload --port 8082  (change source if different)
+* (Outdated) .venv/bin/uvicorn main:app --reload --port 8082  (change source if different)
+* uv run fastapi dev main.py --port 8082
