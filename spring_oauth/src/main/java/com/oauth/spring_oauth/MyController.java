@@ -13,7 +13,6 @@ import lombok.extern.slf4j.Slf4j;
 @RestController
 public class MyController {
     private static final org.slf4j.Logger log = LoggerFactory.getLogger(MyController.class);
-    //Testing switch and new branch commit
     //2nd commit to see if this appears in same PR ater creating PR
     @GetMapping("/api/me")
     public Map<String, Object> me(@AuthenticationPrincipal Jwt jwt) {
