@@ -13,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 @RestController
 public class MyController {
     //testing git revert
+    //testing git revert 2
     private static final org.slf4j.Logger log = LoggerFactory.getLogger(MyController.class);
 
     @GetMapping("/api/me")
